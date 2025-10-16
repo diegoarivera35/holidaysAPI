@@ -1,0 +1,25 @@
+extends layout
+
+block layout-content
+  h1 Holidays
+  div.WelcomeView
+    if holidays.length > 0
+      ul.list-group
+        each holiday in holidays
+          div.listado
+            div.holi
+              h5.holidays #{holiday.name}
+              p.date #{holiday.date}
+            form(action="/wiki", method="post")
+              div.FormContainer
+                  input(type="text", id="holiday", name="holiday", class="hidden" value=`${holiday.localName}`)
+                  input(type="text", id="date", name="date", class="hidden" value=`${holiday.date}`)
+                  input(type="text", id="country", name="country", class="hidden" value=`${country}`)
+
+                
+                  button.button-8(type="submit") See more information of this holiday
+                  br
+                  br
+    else
+      p No holidays found for the selected country and year.
+

@@ -1,0 +1,50 @@
+extends layout
+
+block layout-content
+  div.View.WelcomeView
+    h1 APIs Project
+    form(action="/holidays", method="post" class="mt-4" onsubmit="return validateForm()")
+      div.FormContainer
+        h3.mb-4 Get Holidays
+        div.form-group
+          label(for="country") Country:
+          select(id="country", name="country" class="form-control dropdown")
+            option(value="US") United States
+            option(value="CN") China
+            option(value="RU") Russia
+            option(value="BR") Brazil
+            option(value="MX") Mexico
+            option(value="JP") Japan
+            option(value="EG") Egypt
+            option(value="VN") Vietnam
+            option(value="TR") Turkey
+            option(value="DE") Germany
+            option(value="GB") United Kingdom
+            option(value="FR") France
+            option(value="IT") Italy
+            option(value="ZA") South Africa
+            option(value="KR") South Korea
+            option(value="CO") Colombia
+            option(value="ES") Spain
+            option(value="UA") Ukraine
+            option(value="AR") Argentina
+            option(value="CA") Canada
+            option(value="PL") Poland
+        br
+        div.form-group
+          label(for="year") Year:
+          input(type="text", id="year", name="year", placeholder="YYYY", pattern="\\d{4}", maxlength="4" class="form-control")
+          small.form-text.text-color-red make sure you select only years between 1974 and 2025*
+        br
+        button(type="submit" class="button-8") Get Holidays
+
+      script.
+        function validateForm() {
+          var year = document.getElementById("year").value;
+          if (year === "") {
+            alert("Year field cannot be empty");
+            document.getElementById("year").style.borderColor = "red";
+            return false;
+          }
+          return true;
+        }

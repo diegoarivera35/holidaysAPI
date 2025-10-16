@@ -1,0 +1,30 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(http-equiv="X-UA-Compatible", content="IE=edge")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Weather Information
+  body
+    h1 Weather Information for #{weather.name}
+    div
+      img(src="https://openweathermap.org/img/w/"+weather.weather[0].icon+".png", alt="") 
+      h2 #{weather.weather[0].main}
+      p Description: #{weather.weather[0].description}
+      p Temperature: #{weather.main.temp}°C
+      p Feels Like: #{weather.main.feels_like}°C
+      p Humidity: #{weather.main.humidity}%
+      p Pressure: #{weather.main.pressure} hPa
+      p Cloudiness: #{weather.clouds.all}%
+      
+    
+    div
+      h2 Wind Information
+      p Speed: #{weather.wind.speed} m/s
+      p Direction: #{weather.wind.deg}°
+    
+    div
+      h2 Additional Information
+      p Sunrise: #{new Date(weather.sys.sunrise * 1000).toLocaleTimeString()}
+      p Sunset: #{new Date(weather.sys.sunset * 1000).toLocaleTimeString()}
+      p Visibility: #{weather.visibility} meters

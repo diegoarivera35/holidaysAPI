@@ -1,0 +1,18 @@
+extends layout
+
+block layout-content
+  div.container.mt-5
+    div.row.align-items-center
+      div.card.flex-row.justify-content-center.align-items-center.p-1
+        if info.pages[0].thumbnail
+            div.col-md-1
+                img.img-thumbnail(src="https:" + info.pages[0].thumbnail.url, alt=info.pages[0].title, width=info.pages[0].thumbnail.width, height=info.pages[0].thumbnail.height)
+        else
+            div.d-flex.col-md-1.notAvailable.justify-content-center.align-items-center
+                p.mb-0 Thumbnail not available!
+        div.col-md-4
+            h3.mb-0  #{info.pages[0].title} - #{country}
+        div.col-md-2
+            h5.mb-0  #{date}
+        div.col-md-5
+            p.mb-0 #{info.pages[0].description}

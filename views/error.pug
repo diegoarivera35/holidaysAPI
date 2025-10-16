@@ -1,0 +1,21 @@
+extends layout
+
+block layout-content
+  div.container.mt-5
+    div.row.justify-content-center
+      div.col-md-8
+        div.card.border-danger
+          div.card-header.bg-danger.text-white
+            h4.mb-0
+              i.fas.fa-exclamation-triangle.me-2
+              | Error
+          div.card-body.text-center
+            h5.card-title #{title || "An Error Occurred"}
+            p.card-text.lead #{message || "Something went wrong. Please try again."}
+            div.mt-4
+              a.btn.btn-primary.me-2(href="/") 
+                i.fas.fa-home.me-1
+                | Go Home
+              button.btn.btn-secondary(onclick="history.back()") 
+                i.fas.fa-arrow-left.me-1
+                | Go Back
